@@ -1,0 +1,15 @@
+Automated interaction test results
+Generated: 1 August 2026
+
+PASS - Mobile navigation opens and updates state
+PASS - Account balance visibility toggles
+PASS - Transaction direction filter updates result count
+PASS - Transaction search returns the expected row
+PASS - Valid transfer opens confirmation modal
+PASS - Transfer amount is formatted as AUD currency
+PASS - Valid contact form produces accessible status feedback
+PASS - FAQ accordion opens the selected panel
+
+JavaScript syntax check: PASS (Node.js --check)
+HTML duplicate ID check: PASS
+Local asset existence check: PASS
