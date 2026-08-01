@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" role="img" aria-labelledby="title desc">
+  <title id="title">Mobile support illustration</title>
+  <desc id="desc">A mobile phone displaying a message bubble beside a support symbol.</desc>
+  <rect x="58" y="18" width="136" height="204" rx="22" fill="#151515"/>
+  <rect x="70" y="34" width="112" height="168" rx="12" fill="#ffffff"/>
+  <rect x="100" y="26" width="52" height="5" rx="2.5" fill="#777"/>
+  <circle cx="126" cy="212" r="5" fill="#777"/>
+  <path d="M88 74h76M88 94h56M88 114h68" stroke="#d9dcdf" stroke-width="10" stroke-linecap="round"/>
+  <rect x="88" y="140" width="74" height="32" rx="16" fill="#ffd400"/>
+  <path d="M234 56c-28 0-50 20-50 45 0 13 6 25 16 33l-6 24 26-12c5 1 9 2 14 2 28 0 50-20 50-46s-22-46-50-46z" fill="#ffd400" stroke="#151515" stroke-width="5"/>
+  <circle cx="218" cy="103" r="5" fill="#151515"/>
+  <circle cx="234" cy="103" r="5" fill="#151515"/>
+  <circle cx="250" cy="103" r="5" fill="#151515"/>
+</svg>

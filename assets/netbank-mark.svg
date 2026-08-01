@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title desc">
+  <title id="title">NetBank prototype mark</title>
+  <desc id="desc">A black geometric letter N on a yellow square.</desc>
+  <rect width="64" height="64" rx="16" fill="#ffd400"/>
+  <path d="M16 46V18h8l16 17V18h8v28h-8L24 29v17z" fill="#151515"/>
+</svg>
