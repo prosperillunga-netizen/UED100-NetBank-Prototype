@@ -1,37 +1,33 @@
-# UED100 Assessment 2 - NetBank UI Prototype
+# UED100 Assessment 3 - Revised NetBank UI Prototype
 
-This folder contains a responsive, software-driven user interface prototype based on the CommBank NetBank analysis completed in Assessment 1. It is an educational simulation only and is not connected to any bank.
+Student: Prosper Illunga
 
-## Run the prototype
+Public prototype: https://prosperillunga-netizen.github.io/UED100-NetBank-Prototype/
 
-1. Open this folder in Visual Studio Code.
-2. Open `index.html` with the Live Server extension, or double-click `index.html` to run it locally.
-3. Test at desktop and mobile widths using browser developer tools.
+## Run locally
 
-## Included files
+Open `index.html` in a current web browser. No build step, server, account, login, network connection or external library is required.
 
-- `index.html` - semantic interface structure.
-- `styles.css` - responsive layout, branding, accessibility and component styles.
-- `script.js` - navigation, filters, validation, modal, accordion, timer and feedback.
-- `assets/` - original SVG multimedia assets.
-- `wireframes/` - desktop and mobile wireframes that can be imported into Figma.
-- `evidence/` - test plan, screenshots and commit history.
+## Project files
 
-## Interactive components
+- `index.html` - semantic page structure and prototype content
+- `styles.css` - responsive layout, interaction states and reduced-motion styles
+- `script.js` - navigation, filtering, validation, dialog, feedback and countdown behaviours
+- `assets/` - local SVG illustrations
+- `evidence/` - matching before-and-after desktop screenshots used in the report
 
-- Responsive mobile navigation.
-- Show/hide balance control.
-- Searchable and filterable transaction table.
-- Validated transfer form and accessible confirmation modal.
-- Session timer and extend-session feedback.
-- Validated contact form.
-- FAQ accordion.
-- Accessible toast notifications.
+## Assessment 3 revisions
 
-## Security and academic scope
+- Added a Savings quick action linked to the GoalSaver account in response to participant feedback.
+- Preserved prominent Transfer and Pay someone actions because participants liked the simple transfer flow.
+- Added Sign out inside the mobile navigation.
+- Corrected the hamburger state animation and synchronised its accessible label when the menu closes.
+- Added keyboard focus containment to the transfer confirmation dialog.
+- Associated form errors with their controls and exposed progress values to assistive technologies.
+- Replaced personal-looking names with clearly fictional demonstration data.
+- Corrected the session wording and expiry behaviour so the description matches the prototype.
+- Updated the interface and metadata for Assessment 3.
 
-No credentials, account identifiers or real financial information are requested. No backend, database, cookies, local storage or network submission is used. All data is fictional and all form actions remain in the browser.
+## Important limitation
 
-## GitHub submission
-
-Create a new repository, upload this project, and paste the repository link into your submission. Suggested repository name: `UED100-NetBank-Prototype`.
+This is an educational front-end simulation. It does not implement authentication, server-side validation, encryption, authorisation, payments or bank-grade session management. No real personal, login, account or payment data should be entered.

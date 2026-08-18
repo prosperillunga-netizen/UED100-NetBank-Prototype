@@ -1,5 +1,5 @@
 /*
-  UED100 Assessment 2 - NetBank UI Prototype
+  UED100 Assessment 3 - Revised NetBank UI Prototype
   JavaScript powers navigation, filtering, validation, modal feedback,
   accordions and the demonstration session timer.
 */
@@ -9,6 +9,7 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".primary-navigation");
 const navLinks = [...document.querySelectorAll(".nav-link")];
+const mobileSignout = document.querySelector(".mobile-signout");
 const toastRegion = document.getElementById("toast-region");
 
 /** Display a short accessible feedback message. */
@@ -24,6 +25,12 @@ function showToast(message) {
 }
 
 // Responsive navigation menu.
+function closeMenu() {
+  navigation.classList.remove("is-open");
+  menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.querySelector(".sr-only").textContent = "Open navigation menu";
+}
+
 menuToggle.addEventListener("click", () => {
   const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
   menuToggle.setAttribute("aria-expanded", String(!isOpen));
@@ -37,17 +44,16 @@ navLinks.forEach((link) => {
   link.addEventListener("click", () => {
     navLinks.forEach((item) => item.classList.remove("active"));
     link.classList.add("active");
-    navigation.classList.remove("is-open");
-    menuToggle.setAttribute("aria-expanded", "false");
-    menuToggle.querySelector(".sr-only").textContent = "Open navigation menu";
+    closeMenu();
   });
 });
+
+mobileSignout.addEventListener("click", closeMenu);
 
 // Close the mobile navigation when focus or clicks move outside it.
 document.addEventListener("click", (event) => {
   if (!navigation.contains(event.target) && !menuToggle.contains(event.target)) {
-    navigation.classList.remove("is-open");
-    menuToggle.setAttribute("aria-expanded", "false");
+    closeMenu();
   }
 });
 
@@ -137,6 +143,26 @@ function closeModal() {
   if (previouslyFocusedElement) previouslyFocusedElement.focus();
 }
 
+function trapModalFocus(event) {
+  if (event.key !== "Tab" || modalBackdrop.hidden) return;
+
+  const focusableElements = [...modalBackdrop.querySelectorAll(
+    "button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex='-1'])"
+  )].filter((element) => !element.hidden);
+
+  if (!focusableElements.length) return;
+  const firstElement = focusableElements[0];
+  const lastElement = focusableElements[focusableElements.length - 1];
+
+  if (event.shiftKey && document.activeElement === firstElement) {
+    event.preventDefault();
+    lastElement.focus();
+  } else if (!event.shiftKey && document.activeElement === lastElement) {
+    event.preventDefault();
+    firstElement.focus();
+  }
+}
+
 description.addEventListener("input", () => {
   descriptionCount.textContent = String(description.value.length);
 });
@@ -168,7 +194,7 @@ transferForm.addEventListener("submit", (event) => {
   }
 
   if (!confirmation.checked) {
-    document.getElementById("confirm-demo-error").textContent = "Confirm that you understand this is a demonstration.";
+    setFieldError(confirmation, "Confirm that you understand this is a demonstration.");
     valid = false;
   }
 
@@ -201,7 +227,13 @@ modalBackdrop.addEventListener("click", (event) => {
 });
 
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !modalBackdrop.hidden) closeModal();
+  if (event.key === "Escape" && !modalBackdrop.hidden) {
+    closeModal();
+    return;
+  }
+
+  if (event.key === "Escape" && navigation.classList.contains("is-open")) closeMenu();
+  trapModalFocus(event);
 });
 
 // Contact form validation and accessible status feedback.
@@ -270,6 +302,7 @@ accordionTriggers.forEach((trigger) => {
 const timerOutput = document.getElementById("session-timer");
 const extendSession = document.getElementById("extend-session");
 let sessionSeconds = 10 * 60;
+let sessionExpired = false;
 
 function renderTimer() {
   const minutes = Math.floor(sessionSeconds / 60);
@@ -281,15 +314,15 @@ window.setInterval(() => {
   if (sessionSeconds > 0) {
     sessionSeconds -= 1;
     renderTimer();
-  } else {
-    sessionSeconds = 10 * 60;
-    renderTimer();
-    showToast("Prototype session reset. A real application would require authentication.");
+  } else if (!sessionExpired) {
+    sessionExpired = true;
+    showToast("Prototype session expired. A real application would now require authentication.");
   }
 }, 1000);
 
 extendSession.addEventListener("click", () => {
   sessionSeconds = 10 * 60;
+  sessionExpired = false;
   renderTimer();
   showToast("Prototype session extended to 10 minutes.");
 });

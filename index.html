@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Educational NetBank user interface prototype for UED100 Assessment 2.">
+  <meta name="description" content="Revised educational NetBank user interface prototype for UED100 Assessment 3.">
   <title>NetBank UI Prototype</title>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
@@ -23,9 +23,9 @@
 
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation">
         <span class="sr-only">Open navigation menu</span>
-        <span aria-hidden="true"></span>
-        <span aria-hidden="true"></span>
-        <span aria-hidden="true"></span>
+        <span class="menu-bar menu-bar-one" aria-hidden="true"></span>
+        <span class="menu-bar menu-bar-two" aria-hidden="true"></span>
+        <span class="menu-bar menu-bar-three" aria-hidden="true"></span>
       </button>
 
       <nav id="primary-navigation" class="primary-navigation" aria-label="Primary navigation">
@@ -34,6 +34,7 @@
         <a class="nav-link" href="#transfer">Transfer</a>
         <a class="nav-link" href="#security">Security</a>
         <a class="nav-link" href="#support">Support</a>
+        <button class="button button-secondary mobile-signout" type="button" data-demo-action="signout">Sign out</button>
       </nav>
 
       <button class="button button-secondary header-signout" type="button" data-demo-action="signout">Sign out</button>
@@ -52,7 +53,7 @@
         <div class="section-heading dashboard-heading">
           <div>
             <p class="eyebrow">Saturday, 1 August 2026</p>
-            <h1 id="dashboard-title">Good evening, Prosper</h1>
+            <h1 id="dashboard-title">Good evening, Demo User</h1>
             <p>Here is a clear overview of your simulated finances.</p>
           </div>
           <div class="session-pill" aria-label="Prototype session timer">
@@ -87,11 +88,15 @@
                 <span aria-hidden="true">▤</span>
                 Statements
               </button>
+              <a class="quick-action" href="#goalsaver-account">
+                <span aria-hidden="true">◎</span>
+                Savings
+              </a>
             </div>
           </article>
 
           <article class="card security-summary-card">
-            <img src="assets/security-shield.svg" alt="Decorative security shield" width="88" height="88">
+            <img src="assets/security-shield.svg" alt="" width="88" height="88">
             <div>
               <p class="eyebrow">Security status</p>
               <h2>Multi-factor authentication is active</h2>
@@ -110,7 +115,7 @@
           <article class="insight-card card">
             <p class="card-label">Savings goal</p>
             <strong>73% complete</strong>
-            <div class="progress-track" aria-label="Savings goal 73 percent complete">
+            <div class="progress-track" role="progressbar" aria-label="Savings goal progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="73">
               <span style="width: 73%"></span>
             </div>
             <p>$8,750 of $12,000</p>
@@ -145,7 +150,7 @@
             </div>
             <button class="icon-button" type="button" aria-label="Open Everyday Account details" data-demo-action="account-details">→</button>
           </article>
-          <article class="account-card card">
+          <article class="account-card card" id="goalsaver-account">
             <div class="account-icon" aria-hidden="true">G</div>
             <div class="account-card-main">
               <p class="card-label">GoalSaver · 5629</p>
@@ -235,13 +240,13 @@
 
         <div class="form-layout">
           <form id="transfer-form" class="card form-card" novalidate>
-            <div class="form-progress" aria-label="Transfer progress">
+            <div class="form-progress" role="progressbar" aria-label="Transfer progress: step 1 of 3" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1">
               <span class="active">1</span><i></i><span>2</span><i></i><span>3</span>
             </div>
 
             <div class="form-field">
               <label for="from-account">From account</label>
-              <select id="from-account" name="fromAccount" required>
+              <select id="from-account" name="fromAccount" required aria-describedby="from-account-error">
                 <option value="">Select an account</option>
                 <option value="Everyday Account · 1842">Everyday Account · 1842 — $4,280.45</option>
                 <option value="GoalSaver · 5629">GoalSaver · 5629 — $8,750.00</option>
@@ -251,10 +256,10 @@
 
             <div class="form-field">
               <label for="recipient">Recipient</label>
-              <select id="recipient" name="recipient" required>
+              <select id="recipient" name="recipient" required aria-describedby="recipient-error">
                 <option value="">Choose a saved recipient</option>
-                <option value="Matthew I.">Matthew I.</option>
-                <option value="Church Music Team">Church Music Team</option>
+                <option value="Example Recipient">Example Recipient</option>
+                <option value="Community Group">Community Group</option>
                 <option value="Property Expenses">Property Expenses</option>
               </select>
               <p class="field-error" id="recipient-error"></p>
@@ -277,7 +282,7 @@
             </div>
 
             <label class="checkbox-field">
-              <input id="confirm-demo" type="checkbox" required>
+              <input id="confirm-demo" type="checkbox" required aria-describedby="confirm-demo-error">
               <span>I understand this is a demonstration and no money will be transferred.</span>
             </label>
             <p class="field-error" id="confirm-demo-error"></p>
@@ -320,8 +325,8 @@
           <article class="security-card">
             <div class="security-icon" aria-hidden="true">⌛</div>
             <h3>Session management</h3>
-            <p>Your prototype session ends after inactivity. Use the button above to reset the timer.</p>
-            <span class="status-badge">10-minute demo</span>
+            <p>This demonstration countdown ends at 00:00. Use the button above to restart it.</p>
+            <span class="status-badge">10-minute countdown</span>
           </article>
           <article class="security-card">
             <div class="security-icon" aria-hidden="true">!</div>
@@ -350,19 +355,19 @@
 
             <div class="form-field">
               <label for="contact-name">Name</label>
-              <input id="contact-name" name="name" type="text" autocomplete="name" required>
+              <input id="contact-name" name="name" type="text" autocomplete="name" required aria-describedby="contact-name-error">
               <p class="field-error" id="contact-name-error"></p>
             </div>
 
             <div class="form-field">
               <label for="contact-email">Email</label>
-              <input id="contact-email" name="email" type="email" autocomplete="email" required>
+              <input id="contact-email" name="email" type="email" autocomplete="email" required aria-describedby="contact-email-error">
               <p class="field-error" id="contact-email-error"></p>
             </div>
 
             <div class="form-field">
               <label for="contact-topic">Topic</label>
-              <select id="contact-topic" name="topic" required>
+              <select id="contact-topic" name="topic" required aria-describedby="contact-topic-error">
                 <option value="">Choose a topic</option>
                 <option>Account access</option>
                 <option>Payments and transfers</option>
@@ -374,8 +379,8 @@
 
             <div class="form-field">
               <label for="contact-message">Message</label>
-              <textarea id="contact-message" name="message" rows="5" minlength="10" maxlength="500" required></textarea>
-              <p class="field-hint">Do not enter real account details.</p>
+              <textarea id="contact-message" name="message" rows="5" minlength="10" maxlength="500" required aria-describedby="contact-message-hint contact-message-error"></textarea>
+              <p class="field-hint" id="contact-message-hint">Do not enter real account details.</p>
               <p class="field-error" id="contact-message-error"></p>
             </div>
 
@@ -441,7 +446,7 @@
     <div class="container footer-inner">
       <div>
         <strong>NetBank UI Prototype</strong>
-        <p>UED100 User Experience Design · Assessment 2</p>
+        <p>UED100 User Experience Design · Assessment 3 revised prototype</p>
       </div>
       <p>Created for educational demonstration. Not affiliated with or endorsed by Commonwealth Bank of Australia.</p>
     </div>

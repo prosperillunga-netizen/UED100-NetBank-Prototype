@@ -1,5 +1,5 @@
 /*
-  UED100 Assessment 2 - NetBank UI Prototype
+  UED100 Assessment 3 - Revised NetBank UI Prototype
   Custom responsive CSS. No external framework is required.
 */
 
@@ -377,7 +377,7 @@ p {
   border-radius: 50%;
 }
 
-.menu-toggle span[aria-hidden="true"] {
+.menu-toggle .menu-bar {
   display: block;
   width: 100%;
   height: 2px;
@@ -386,15 +386,15 @@ p {
   transition: transform 160ms ease, opacity 160ms ease;
 }
 
-.menu-toggle[aria-expanded="true"] span[aria-hidden="true"]:nth-of-type(1) {
+.menu-toggle[aria-expanded="true"] .menu-bar-one {
   transform: translateY(6px) rotate(45deg);
 }
 
-.menu-toggle[aria-expanded="true"] span[aria-hidden="true"]:nth-of-type(2) {
+.menu-toggle[aria-expanded="true"] .menu-bar-two {
   opacity: 0;
 }
 
-.menu-toggle[aria-expanded="true"] span[aria-hidden="true"]:nth-of-type(3) {
+.menu-toggle[aria-expanded="true"] .menu-bar-three {
   transform: translateY(-6px) rotate(-45deg);
 }
 
@@ -404,6 +404,10 @@ p {
   background: var(--yellow);
   font-size: 0.88rem;
   text-align: center;
+}
+
+.mobile-signout {
+  display: none;
 }
 
 .dashboard-section {
@@ -499,7 +503,7 @@ p {
 
 .quick-actions {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.75rem;
 }
 
@@ -914,6 +918,11 @@ tr[hidden] {
   accent-color: var(--ink);
 }
 
+.checkbox-field input[aria-invalid="true"] {
+  outline: 3px solid var(--danger);
+  outline-offset: 2px;
+}
+
 .form-help-card {
   position: sticky;
   top: 7rem;
@@ -1211,6 +1220,12 @@ tr[hidden] {
 
   .header-signout {
     display: none;
+  }
+
+  .mobile-signout {
+    display: inline-flex;
+    width: 100%;
+    margin-top: 0.35rem;
   }
 
   .dashboard-grid,
